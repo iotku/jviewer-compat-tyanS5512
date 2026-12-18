@@ -21,8 +21,8 @@ Because modern Linux environments often lack the legacy native floppy redirectio
 4. Download `JViewer.jar` directly from the BMC using `curl` (replace `<BMC_IP>` and the path if your firmware version differs):
 
    ```bash
-   # Use -k if the BMC uses a self-signed TLS certificate or you can use http if you must
-   curl -k -o JViewer.jar "https://<BMC_IP>/Java/release/JViewer.jar"
+   # For the Tyan S5512 the web interface provides an unsupported protocol for https, so we get the http version.
+   curl -o JViewer.jar "http://<BMC_IP>/Java/release/JViewer.jar"
    ```
   
 ## 2. Build libjavafloppywrapper shim NOP (Possibly optional)
@@ -41,7 +41,9 @@ Under some Linux distributions/java configurations we get an UnsatisfiedLinkErro
 
 Make sure JViewer.jar, libjavafloppywrapper.so, and your downloaded jviewer.jnlp are in the current directory.
 
-Get the current `jviewer.jnlp` from your management web UI -> Remote Control -> Console Redirection -> Java Conosle
+Get the current `jviewer.jnlp` from your management web UI -> Remote Control -> Console Redirection -> Java Console.
+
+Some web browsers may refuse to download the `jviewer.jnlp`, but Firefox typically works.
 
 ```bash
   chmod +x run-jviewer.sh
